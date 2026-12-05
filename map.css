@@ -1,0 +1,35 @@
+.range-map{isolation:isolate;overflow:hidden;}
+.range-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;background:var(--water);touch-action:none;cursor:grab}
+.range-canvas.dragging{cursor:grabbing}
+.range-context{fill:color-mix(in srgb,var(--land) 86%,var(--line));stroke:var(--line);stroke-width:.8;vector-effect:non-scaling-stroke}
+.range-land{fill:var(--land);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.range-park{fill:var(--park);stroke:color-mix(in srgb,var(--park) 75%,#719e78);stroke-width:.38;vector-effect:non-scaling-stroke}
+.range-roads{fill:none;stroke:color-mix(in srgb,var(--line) 65%,var(--land));stroke-width:.7;opacity:.8;vector-effect:non-scaling-stroke}
+.range-label{font-family:Jura,Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke-linejoin:round;stroke:var(--land);fill:#56606b;font-weight:680}
+.range-label.water{font-family:Georgia,serif;font-style:italic;font-weight:400;fill:#526d84;stroke:var(--water)}
+.range-label.park{fill:#46624e;stroke:var(--park);font-weight:570}
+body[data-time=Midnight] .range-label{fill:#eef3f8}
+.range-marker{cursor:pointer;outline:none}.range-marker:focus-visible>circle:first-child,.range-marker:hover>circle:first-child{fill:#fff9;stroke:#3548bc;stroke-width:2}
+.range-count{fill:white;paint-order:stroke;stroke:#18232c;stroke-width:1.4px;stroke-linejoin:round;font:650 9px Jura,Arial,sans-serif;dominant-baseline:central;text-anchor:middle;pointer-events:none}
+.range-controls{position:absolute;top:14px;right:14px;display:grid;gap:10px;justify-items:center}
+.range-compass{display:grid;justify-items:center;font:650 10px/1 Jura,Arial,sans-serif;color:#263d44;border-radius:18px;background:#fffffff0;padding:6px 7px;box-shadow:0 1px 5px #18263a20}
+.range-compass svg{width:15px;height:19px}
+.range-zoom,.range-info{box-shadow:0 2px 9px #20344a1d;border:1px solid #14203222;background:#fffffff5;border-radius:8px}
+.range-zoom{overflow:hidden;display:grid}
+.range-zoom button,.range-info button{border:0;background:transparent;color:#27394a;font-family:Jura,Arial,sans-serif;cursor:pointer}
+.range-zoom button{width:34px;height:34px;display:grid;place-items:center;font-size:21px;line-height:1}
+.range-zoom button+button{border-top:1px solid #e3e6eb}.range-zoom button:disabled{color:#9ba5b1}
+.range-zoom button:hover:enabled,.range-info button:hover{background:#eef1ff}
+.range-zoom button:focus-visible,.range-info button:focus-visible{outline-offset:-3px}
+.range-legend{padding:10px 20px 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font:510 12px/1.35 Jura,Arial,sans-serif;color:#354154}
+.range-legend:empty{display:none}.range-legend strong{margin-right:3px}
+.range-legend span{display:inline-flex;align-items:center;gap:3px}.range-scale{position:absolute;bottom:13px;right:12px;font:550 10px/1.35 Jura,Arial,sans-serif;text-align:center;color:#354154;border:solid currentColor;border-width:0 1px 2px;background:#ffffffa6}
+.range-info{position:absolute;left:12px;top:12px;padding:13px 15px;max-width:min(295px,calc(100% - 84px));max-height:calc(100% - 78px);overflow:auto;font:normal 13px/1.5 Jura,Arial,sans-serif;color:#142032;overscroll-behavior:contain}
+.range-info-head,.range-pages{display:flex;align-items:center;gap:10px;justify-content:space-between}.range-info-head strong{font-size:16px;text-transform:capitalize}.range-info button{font-size:21px;border-radius:5px;line-height:1.2;min-width:27px;min-height:27px}.range-site{margin:4px 0 6px;color:#505b6d}.range-pages{padding:0 0 8px;justify-content:start;font-weight:550}.range-pages span{margin-right:auto}.range-info dl{border-top:1px solid #d8dce4;padding-top:10px;margin:10px 0 0;display:grid;grid-template-columns:minmax(80px,.9fr) minmax(90px,1.1fr);gap:5px 9px}.range-info dt{color:#505b6d}.range-info dd{margin:0;overflow-wrap:anywhere}
+.range-label.region{fill:#778086;font-weight:570}.range-label.city{fill:#7a8180;font-weight:480}.range-legend{gap:3px 8px}
+.range-sites{font-size:12px;color:#505b6d}
+
+.range-definition summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;color:#3548bc;font-weight:600}
+.range-definition summary::-webkit-details-marker{display:none}
+.range-definition-icon{font-size:14px}
+.range-definition p{margin:4px 0 0;color:#505b6d}
