@@ -3,6 +3,8 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -19,9 +21,22 @@ RECORDS = PORTAL + "/resource/fuhs-xmg2.json?" + QUERY
 
 def fetch(url):
     request = Request(url, headers={"Accept": "application/json"})
-    with urlopen(request, timeout=90) as response:
-        return json.load(response)
-
+    for attempt in range(4):
+        try:
+            with urlopen(request, timeout=45) as response:
+                return json.load(response)
+        except HTTPError as error:
+            if error.code not in {429, 500, 502, 503, 504} or attempt == 3:
+                raise
+            reason = f"HTTP {error.code}"
+            error.close()
+        except (URLError, TimeoutError) as error:
+            if attempt == 3:
+                raise
+            reason = str(error)
+        delay = 5 * 2 ** attempt
+        print(f"NYC Open Data request failed ({reason}). Retrying in {delay}s.", flush=True)
+        sleep(delay)
 
 def write_snapshot(metadata, rows):
     if not isinstance(rows, list) or len(rows) != RECORD_LIMIT:

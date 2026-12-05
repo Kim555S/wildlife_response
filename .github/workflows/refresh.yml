@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '17 13 1 * *'
   workflow_dispatch:
+    inputs:
+      use_bundled_snapshot:
+        description: Publish the bundled snapshot (first deployment only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,6 +30,7 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Fetch and validate the latest NYC snapshot
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.use_bundled_snapshot }}
         run: python3 refresh.py
       - name: Package the static site
         run: python3 build_pages.py _site
